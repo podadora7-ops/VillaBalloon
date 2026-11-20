@@ -1,6 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { toast } from "sonner";
 import { Check } from "lucide-react";
 import { products, formatPrice } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
@@ -59,10 +58,7 @@ function ProductPage() {
               <button key={s} onClick={() => setSize(i)} className={`rounded-full border px-4 py-2 text-sm ${i === size ? "border-foreground bg-foreground text-background" : "hover:border-foreground"}`}>{s}</button>
             ))}
           </div>
-          <button onClick={() => toast.success(`"${p.name}" añadido al carrito`)} className="mt-8 w-full rounded-full bg-primary py-4 text-lg font-medium text-primary-foreground transition hover:opacity-90">
-            Añadir al carrito
-          </button>
-          <ul className="mt-8 space-y-3">
+          <ul className="mt-10 space-y-3">
             {["Lienzo pre-impreso con números", "Pinturas acrílicas numeradas", "Set de 3 pinceles", "Imagen de referencia", "Ideal para principiantes"].map((t) => (
               <li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 text-primary" />{t}</li>
             ))}

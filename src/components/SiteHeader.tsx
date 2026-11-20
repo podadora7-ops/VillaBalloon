@@ -1,11 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingBag } from "lucide-react";
 
 export function SiteHeader() {
   return (
     <>
       <div className="bg-foreground py-2 text-center text-xs font-medium tracking-wide text-background">
-        Envío gratis en pedidos desde $60 · Todo incluido: lienzo, pinturas y pinceles
+        Todo incluido: lienzo, pinturas y pinceles
       </div>
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
@@ -17,7 +16,6 @@ export function SiteHeader() {
             <a href="/#como-funciona" className="hover:text-primary">Cómo funciona</a>
             <a href="/#beneficios" className="hover:text-primary">Beneficios</a>
           </nav>
-          <ShoppingBag className="h-5 w-5" />
         </div>
       </header>
     </>
