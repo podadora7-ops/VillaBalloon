@@ -48,13 +48,3 @@ export const products: Product[] = [
 ];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;
-
-export type CanvasSize = { label: string; short: string; add: number };
-
-export const sizes: CanvasSize[] = [
-  { label: "40 × 50 cm", short: "40×50", add: 0 },
-  { label: "50 × 65 cm", short: "50×65", add: 10 },
-  { label: "60 × 75 cm", short: "60×75", add: 20 },
-];
-
-export const sizeList = sizes.map((s) => s.short).join(" · ") + " cm";

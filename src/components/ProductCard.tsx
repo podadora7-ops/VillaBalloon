@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { formatPrice, sizeList, type Product } from "@/lib/products";
+import { formatPrice, type Product } from "@/lib/products";
 
 export function ProductCard({ p }: { p: Product }) {
   const second = p.images[1];
@@ -14,7 +14,6 @@ export function ProductCard({ p }: { p: Product }) {
         <div>
           <h3 className="font-sans font-medium leading-tight">{p.name}</h3>
           <p className="text-sm text-muted-foreground">{p.category}</p>
-          <p className="mt-1 text-xs font-medium text-muted-foreground">Tamaños: {sizeList}</p>
         </div>
         <p className="font-bold text-primary">{formatPrice(p.price)}</p>
       </div>
