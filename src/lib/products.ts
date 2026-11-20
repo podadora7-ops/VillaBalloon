@@ -1,0 +1,50 @@
+import p1 from "@/assets/products/p1.asset.json";
+import p1b from "@/assets/products/p1_1.asset.json";
+import p2 from "@/assets/products/p2.asset.json";
+import p2b from "@/assets/products/p2_1.asset.json";
+import p3 from "@/assets/products/p3.asset.json";
+import p4 from "@/assets/products/p4.asset.json";
+import p5 from "@/assets/products/p5.asset.json";
+import p6 from "@/assets/products/p6.asset.json";
+import p7 from "@/assets/products/p7.asset.json";
+import p8 from "@/assets/products/p8.asset.json";
+import p9 from "@/assets/products/p9.asset.json";
+import p9b from "@/assets/products/p9_1.asset.json";
+import p10 from "@/assets/products/p10.asset.json";
+import p11 from "@/assets/products/p11.asset.json";
+import p11b from "@/assets/products/p11_1.asset.json";
+import p12 from "@/assets/products/p12.asset.json";
+import p12b from "@/assets/products/p12_1.asset.json";
+import p13 from "@/assets/products/p13.asset.json";
+import p14 from "@/assets/products/p14.asset.json";
+import p14b from "@/assets/products/p14_1.asset.json";
+import p15 from "@/assets/products/p15.asset.json";
+import p15b from "@/assets/products/p15_1.asset.json";
+import p16 from "@/assets/products/p16.asset.json";
+import p17 from "@/assets/products/p17_1.asset.json";
+
+export type Product = { id: string; name: string; category: string; price: number; level: string; images: string[] };
+
+const mk = (id: string, name: string, category: string, price: number, level: string, imgs: { url: string }[]): Product => ({ id, name, category, price, level, images: imgs.map((i) => i.url) });
+
+export const products: Product[] = [
+  mk("playa-tropical", "Playa Tropical", "Paisajes", 39, "Principiante", [p1, p1b]),
+  mk("faro-en-la-tormenta", "Faro en la Tormenta", "Paisajes", 42, "Intermedio", [p2, p2b]),
+  mk("santorini-azul", "Santorini Azul", "Ciudades", 39, "Principiante", [p3]),
+  mk("cupulas-de-oia", "Cúpulas de Oía", "Ciudades", 39, "Principiante", [p4]),
+  mk("paraguas-rojo", "Paraguas Rojo", "Ciudades", 42, "Intermedio", [p5]),
+  mk("paseo-de-otono", "Paseo de Otoño", "Paisajes", 39, "Principiante", [p6]),
+  mk("amor-bajo-la-lluvia", "Amor bajo la Lluvia", "Romántico", 44, "Intermedio", [p7]),
+  mk("banco-del-parque", "El Banco del Parque", "Romántico", 44, "Intermedio", [p8]),
+  mk("arco-del-triunfo", "Arco del Triunfo de Noche", "Ciudades", 45, "Avanzado", [p9, p9b]),
+  mk("big-ben-de-colores", "Big Ben de Colores", "Ciudades", 45, "Avanzado", [p10]),
+  mk("torre-eiffel-en-flor", "Torre Eiffel en Flor", "Ciudades", 42, "Intermedio", [p11, p11b]),
+  mk("calles-de-paris", "Calles de París", "Ciudades", 45, "Avanzado", [p12, p12b]),
+  mk("costa-amalfitana", "Costa Amalfitana", "Paisajes", 42, "Intermedio", [p13]),
+  mk("tranvia-al-atardecer", "Tranvía al Atardecer", "Ciudades", 42, "Intermedio", [p14, p14b]),
+  mk("terraza-de-cafe", "Terraza de Café de Noche", "Clásicos", 44, "Intermedio", [p15, p15b]),
+  mk("leones-enamorados", "Leones Enamorados", "Animales", 39, "Principiante", [p16]),
+  mk("elefante-y-su-cria", "Elefante y su Cría", "Animales", 39, "Principiante", [p17]),
+];
+
+export const formatPrice = (n: number) => `$${n.toFixed(2)}`;
