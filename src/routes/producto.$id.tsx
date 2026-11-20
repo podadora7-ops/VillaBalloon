@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { products, formatPrice } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
@@ -18,6 +18,8 @@ export const Route = createFileRoute("/producto/$id")({
           { name: "description", content: `Pinta "${loaderData.name}" tú mismo. Kit completo con lienzo, pinturas y pinceles.` },
           { property: "og:title", content: `${loaderData.name} — Villa Balloon` },
           { property: "og:description", content: "Todos podemos ser artistas." },
+          { property: "og:type", content: "product" },
+          { name: "twitter:card", content: "summary_large_image" },
         ]
       : [{ title: "Cuadro no encontrado" }, { name: "robots", content: "noindex" }],
   }),
@@ -28,42 +30,57 @@ function ProductPage() {
   const p = Route.useLoaderData();
   const [img, setImg] = useState(0);
   return (
-    <div className="min-h-screen">
+    <div id="top" className="min-h-screen">
       <SiteHeader />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 md:grid-cols-2">
-        <div>
-          <img key={img} src={p.images[img]} alt={p.name} className="aspect-square w-full rounded-2xl bg-card object-cover" />
-          {p.images.length > 1 && (
-            <div className="mt-4 flex gap-3">
-              {p.images.map((src, i) => (
-                <button key={src} onClick={() => setImg(i)} className={`h-20 w-20 overflow-hidden rounded-xl border-2 ${i === img ? "border-primary" : "border-transparent"}`}>
-                  <img src={src} alt="" className="h-full w-full object-cover" />
-                </button>
-              ))}
+      <main className="mx-auto max-w-[90rem] px-5 py-8 md:px-8 md:py-12">
+        <Link to="/" className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground transition hover:text-primary">
+          <ArrowLeft className="h-3.5 w-3.5" /> Volver a la colección
+        </Link>
+        <div className="mt-8 grid gap-10 md:grid-cols-12 lg:gap-14">
+          <div className="md:col-span-7">
+            <div className="border border-foreground/25 bg-card p-2 md:p-3">
+              <img key={img} src={p.images[img]} alt={p.name} className="aspect-square w-full object-cover" />
             </div>
-          )}
+            {p.images.length > 1 && (
+              <div className="mt-4 flex gap-3" aria-label="Imágenes del producto">
+                {p.images.map((src, i) => (
+                  <button key={src} onClick={() => setImg(i)} aria-label={`Ver imagen ${i + 1}`} aria-pressed={i === img} className={`h-20 w-20 overflow-hidden border-2 transition md:h-24 md:w-24 ${i === img ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                    <img src={src} alt="" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="md:col-span-5 md:pt-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{p.category} · {p.level}</p>
+            <h1 className="mt-4 font-display text-6xl leading-[0.88] tracking-[-0.035em] xl:text-7xl">{p.name}</h1>
+            <p className="mt-7 border-b border-foreground pb-7 text-2xl font-medium">{formatPrice(p.price)}</p>
+
+            <section className="mt-8" aria-labelledby="kit-title">
+              <h2 id="kit-title" className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em]">Dentro del kit</h2>
+              <ul className="mt-4 border-y border-foreground/30">
+                {["Lienzo pre-impreso con números", "Pinturas acrílicas numeradas", "Set de 3 pinceles", "Imagen de referencia", "Ideal para principiantes"].map((t) => (
+                  <li key={t} className="flex items-center gap-3 border-b border-foreground/20 py-3 text-sm last:border-b-0"><Check className="h-4 w-4 shrink-0 text-primary" />{t}</li>
+                ))}
+              </ul>
+            </section>
+
+            <aside className="mt-8 border-l-4 border-primary bg-secondary p-6">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Un momento para ti</p>
+              <p className="mt-3 font-display text-2xl leading-tight">Sin pantallas. Sin prisas.<br /><em>Solo tú y los colores.</em></p>
+              <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/75">Al final, una obra hecha con tus propias manos y muchas horas de calma.</p>
+            </aside>
+          </div>
         </div>
-        <div>
-          <Link to="/" className="text-sm text-muted-foreground hover:text-primary">← Volver a la tienda</Link>
-          <p className="mt-6 text-sm font-medium uppercase tracking-widest text-primary">{p.category} · {p.level}</p>
-          <h1 className="mt-2 text-5xl font-extrabold leading-tight">{p.name}</h1>
-          <p className="mt-4 text-3xl font-bold">{formatPrice(p.price)}</p>
-          <ul className="mt-10 space-y-3">
-            {["Lienzo pre-impreso con números", "Pinturas acrílicas numeradas", "Set de 3 pinceles", "Imagen de referencia", "Ideal para principiantes"].map((t) => (
-              <li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 text-primary" />{t}</li>
-            ))}
-          </ul>
-          <p className="mt-8 rounded-2xl bg-secondary p-6 text-muted-foreground">
-            Un par de horas para ti. Sin pantallas, sin prisas: solo tú, los colores y tu concentración. Al final, una obra hecha con tus propias manos.
-          </p>
-        </div>
-      </div>
-      <section className="mx-auto max-w-7xl px-5">
-        <h2 className="mb-8 text-3xl font-extrabold">También te puede gustar</h2>
-        <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-          {products.filter((x) => x.id !== p.id).slice(0, 4).map((x) => <ProductCard key={x.id} p={x} />)}
-        </div>
-      </section>
+
+        <section className="mt-20 border-t border-foreground pt-10 md:mt-28">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Sigue explorando</p>
+          <h2 className="mb-9 mt-3 font-display text-4xl leading-none md:text-5xl">También te puede gustar</h2>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 lg:grid-cols-4">
+            {products.filter((x) => x.id !== p.id).slice(0, 4).map((x) => <ProductCard key={x.id} p={x} />)}
+          </div>
+        </section>
+      </main>
       <SiteFooter />
     </div>
   );
