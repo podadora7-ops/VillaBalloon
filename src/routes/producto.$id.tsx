@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { products, formatPrice } from "@/lib/products";
+import { products, formatPrice, sizes } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 
@@ -24,13 +24,11 @@ export const Route = createFileRoute("/producto/$id")({
   component: ProductPage,
 });
 
-const sizes = [["40 × 50 cm", 0], ["50 × 65 cm", 10], ["60 × 75 cm", 20]] as const;
-
 function ProductPage() {
   const p = Route.useLoaderData();
   const [img, setImg] = useState(0);
   const [size, setSize] = useState(0);
-  const price = p.price + sizes[size]![1];
+  const price = p.price + sizes[size]!.add;
   return (
     <div className="min-h-screen">
       <SiteHeader />
@@ -52,10 +50,22 @@ function ProductPage() {
           <p className="mt-6 text-sm font-medium uppercase tracking-widest text-primary">{p.category} · {p.level}</p>
           <h1 className="mt-2 text-5xl font-extrabold leading-tight">{p.name}</h1>
           <p className="mt-4 text-3xl font-bold">{formatPrice(price)}</p>
-          <p className="mt-6 font-medium">Tamaño</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {sizes.map(([s], i) => (
-              <button key={s} onClick={() => setSize(i)} className={`rounded-full border px-4 py-2 text-sm ${i === size ? "border-foreground bg-foreground text-background" : "hover:border-foreground"}`}>{s}</button>
+          <p className="mt-8 text-lg font-bold">Elige el tamaño de tu lienzo</p>
+          <div className="mt-3 grid grid-cols-3 gap-3">
+            {sizes.map((s, i) => (
+              <button
+                key={s.label}
+                onClick={() => setSize(i)}
+                aria-pressed={i === size}
+                className={`rounded-2xl border-2 px-3 py-4 text-center transition ${
+                  i === size ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary"
+                }`}
+              >
+                <span className="block text-sm font-bold leading-tight">{s.label}</span>
+                <span className={`mt-1 block text-xs font-medium ${i === size ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
+                  {formatPrice(p.price + s.add)}
+                </span>
+              </button>
             ))}
           </div>
           <ul className="mt-10 space-y-3">
