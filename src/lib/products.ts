@@ -47,8 +47,13 @@ import p34 from "@/assets/products/p34.asset.json";
 import p35 from "@/assets/products/p35.asset.json";
 import p36 from "@/assets/products/p36.asset.json";
 import p36b from "@/assets/products/p36_1.asset.json";
+import p37 from "@/assets/products/p37.asset.json";
+import p38 from "@/assets/products/p38.asset.json";
+import p39 from "@/assets/products/p39.asset.json";
+import p40 from "@/assets/products/p40.asset.json";
+import p41 from "@/assets/products/p41.asset.json";
 
-export type Product = { id: string; name: string; category: string; price: number; level: string; images: string[]; kind: "paint" | "diamond" };
+export type Product = { id: string; name: string; category: string; price: number; level: string; images: string[]; kind: "paint" | "diamond" | "bag" };
 
 const mk = (id: string, name: string, category: string, price: number, level: string, imgs: { url: string }[], kind: Product["kind"] = "paint"): Product => ({ id, name, category, price, level, images: imgs.map((i) => i.url), kind });
 
@@ -89,6 +94,11 @@ export const products: Product[] = [
   mk("unicornio-arcoiris", "Unicornio Arcoíris", "Tomatodos", 39, "Principiante", [p34], "diamond"),
   mk("triangulos-de-colores", "Triángulos de Colores", "Tomatodos", 39, "Principiante", [p35], "diamond"),
   mk("rostro-de-colores", "Rostro de Colores", "Tomatodos", 39, "Intermedio", [p36, p36b], "diamond"),
+  mk("arbol-verde", "Árbol Verde", "Bolsos", 39, "Principiante", [p37], "bag"),
+  mk("buho-lila", "Búho Lila", "Bolsos", 39, "Intermedio", [p38], "bag"),
+  mk("arbol-de-flores", "Árbol de Flores", "Bolsos", 39, "Principiante", [p39], "bag"),
+  mk("tigre-mandala", "Tigre Mandala", "Bolsos", 39, "Intermedio", [p40], "bag"),
+  mk("mujer-de-flores", "Mujer de Flores", "Bolsos", 39, "Intermedio", [p41], "bag"),
 ];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;

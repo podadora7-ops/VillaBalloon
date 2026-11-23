@@ -23,6 +23,12 @@ describe("Catálogo de tomatodos", () => {
     }
   });
 
+  it("incluye los cinco bolsos de diamantitos", () => {
+    const bolsos = products.filter((product) => product.kind === "bag");
+    expect(bolsos).toHaveLength(5);
+    for (const product of bolsos) expect(product.category).toBe("Bolsos");
+  });
+
   it("mantiene identificadores únicos en todo el catálogo", () => {
     expect(new Set(products.map((product) => product.id)).size).toBe(products.length);
   });

@@ -14,10 +14,10 @@ export const Route = createFileRoute("/producto/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.name} — ${loaderData.kind === "diamond" ? "Tomatodo con diamantitos" : "Kit de pintura por números"} | Villa Balloon` },
-          { name: "description", content: loaderData.kind === "diamond" ? `Decora "${loaderData.name}" con diamantitos. Kit completo con tomatodo, diamantitos y herramientas de aplicación.` : `Pinta "${loaderData.name}" tú mismo. Kit completo con lienzo, pinturas y pinceles.` },
+          { title: `${loaderData.name} — ${loaderData.kind === "bag" ? "Bolso con diamantitos" : loaderData.kind === "diamond" ? "Tomatodo con diamantitos" : "Kit de pintura por números"} | Villa Balloon` },
+          { name: "description", content: loaderData.kind === "bag" ? `Decora "${loaderData.name}" con diamantitos. Kit completo con bolso de tela, diamantitos y herramientas de aplicación.` : loaderData.kind === "diamond" ? `Decora "${loaderData.name}" con diamantitos. Kit completo con tomatodo, diamantitos y herramientas de aplicación.` : `Pinta "${loaderData.name}" tú mismo. Kit completo con lienzo, pinturas y pinceles.` },
           { property: "og:title", content: `${loaderData.name} — Villa Balloon` },
-          { property: "og:description", content: loaderData.kind === "diamond" ? "Crea un tomatodo único, diamantito a diamantito." : "Todos podemos ser artistas." },
+          { property: "og:description", content: loaderData.kind === "bag" ? "Crea un bolso único, diamantito a diamantito." : loaderData.kind === "diamond" ? "Crea un tomatodo único, diamantito a diamantito." : "Todos podemos ser artistas." },
           { property: "og:type", content: "product" },
           { name: "twitter:card", content: "summary_large_image" },
         ]
@@ -30,7 +30,10 @@ function ProductPage() {
   const p = Route.useLoaderData();
   const [img, setImg] = useState(0);
   const isDiamond = p.kind === "diamond";
-  const kitItems = isDiamond
+  const isBag = p.kind === "bag";
+  const kitItems = isBag
+    ? ["Bolso de tela con diseño numerado", "Diamantitos de colores", "Lápiz aplicador", "Bandeja organizadora", "Cera adhesiva"]
+    : isDiamond
     ? ["Tomatodo con diseño numerado", "Diamantitos de colores", "Lápiz aplicador", "Bandeja organizadora", "Cera adhesiva"]
     : ["Lienzo pre-impreso con números", "Pinturas acrílicas numeradas", "Set de 3 pinceles", "Imagen de referencia", "Ideal para principiantes"];
   return (
@@ -72,7 +75,7 @@ function ProductPage() {
             <aside className="mt-8 border-l-4 border-primary bg-secondary p-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Un momento para ti</p>
               <p className="mt-3 font-display text-2xl leading-tight">Sin pantallas. Sin prisas.<br /><em>Solo tú y los colores.</em></p>
-              <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/75">{isDiamond ? "Al final, un tomatodo único, decorado por ti y listo para acompañarte todos los días." : "Al final, una obra hecha con tus propias manos y muchas horas de calma."}</p>
+              <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/75">{isBag ? "Al final, un bolso único, decorado por ti y listo para acompañarte a todas partes." : isDiamond ? "Al final, un tomatodo único, decorado por ti y listo para acompañarte todos los días." : "Al final, una obra hecha con tus propias manos y muchas horas de calma."}</p>
             </aside>
           </div>
         </div>
