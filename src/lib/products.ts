@@ -75,7 +75,7 @@ export const products: Product[] = [
   mk("terraza-de-cafe", "Terraza de Café de Noche", "Clásicos", 44, "Intermedio", [p15, p15b]),
   mk("leones-enamorados", "Leones Enamorados", "Animales", 39, "Principiante", [p16]),
   mk("elefante-y-su-cria", "Elefante y su Cría", "Animales", 39, "Principiante", [p17]),
-  mk("casa-voladora", "La Casa Voladora", "Cine", 45, "Intermedio", [p18, p18b]),
+  mk("casa-voladora", "La Casa Voladora", "Cine", 45, "Intermedio", [p18b, p18]),
   mk("perro-de-colores", "Perro de Colores", "Animales", 42, "Intermedio", [p19, p19b]),
   mk("gato-de-colores", "Gato de Colores", "Animales", 42, "Intermedio", [p20, p20b]),
   mk("puente-de-otono", "Puente de Otoño", "Paisajes", 39, "Principiante", [p21]),
