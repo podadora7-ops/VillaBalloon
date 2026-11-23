@@ -52,8 +52,9 @@ import p38 from "@/assets/products/p38.asset.json";
 import p39 from "@/assets/products/p39.asset.json";
 import p40 from "@/assets/products/p40.asset.json";
 import p41 from "@/assets/products/p41.asset.json";
+import p42 from "@/assets/products/p42.asset.json";
 
-export type Product = { id: string; name: string; category: string; price: number; level: string; images: string[]; kind: "paint" | "diamond" | "bag" };
+export type Product = { id: string; name: string; category: string; price: number; level: string; images: string[]; kind: "paint" | "diamond" | "bag" | "brushes" };
 
 const mk = (id: string, name: string, category: string, price: number, level: string, imgs: { url: string }[], kind: Product["kind"] = "paint"): Product => ({ id, name, category, price, level, images: imgs.map((i) => i.url), kind });
 
@@ -99,6 +100,7 @@ export const products: Product[] = [
   mk("arbol-de-flores", "Árbol de Flores", "Bolsos", 39, "Principiante", [p39], "bag"),
   mk("tigre-mandala", "Tigre Mandala", "Bolsos", 39, "Intermedio", [p40], "bag"),
   mk("mujer-de-flores", "Mujer de Flores", "Bolsos", 39, "Intermedio", [p41], "bag"),
+  mk("pinceles-profesionales", "Pinceles Profesionales", "Pinceles", 25, "Todos los niveles", [p42], "brushes"),
 ];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;

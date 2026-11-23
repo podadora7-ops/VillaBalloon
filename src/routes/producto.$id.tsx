@@ -14,10 +14,10 @@ export const Route = createFileRoute("/producto/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.name} — ${loaderData.kind === "bag" ? "Bolso con diamantitos" : loaderData.kind === "diamond" ? "Tomatodo con diamantitos" : "Kit de pintura por números"} | Villa Balloon` },
-          { name: "description", content: loaderData.kind === "bag" ? `Decora "${loaderData.name}" con diamantitos. Kit completo con bolso de tela, diamantitos y herramientas de aplicación.` : loaderData.kind === "diamond" ? `Decora "${loaderData.name}" con diamantitos. Kit completo con tomatodo, diamantitos y herramientas de aplicación.` : `Pinta "${loaderData.name}" tú mismo. Kit completo con lienzo, pinturas y pinceles.` },
+          { title: `${loaderData.name} — ${loaderData.kind === "bag" ? "Bolso con diamantitos" : loaderData.kind === "diamond" ? "Tomatodo con diamantitos" : loaderData.kind === "brushes" ? "Set de 6 pinceles" : "Kit de pintura por números"} | Villa Balloon` },
+          { name: "description", content: loaderData.kind === "bag" ? `Decora "${loaderData.name}" con diamantitos. Kit completo con bolso de tela, diamantitos y herramientas de aplicación.` : loaderData.kind === "diamond" ? `Decora "${loaderData.name}" con diamantitos. Kit completo con tomatodo, diamantitos y herramientas de aplicación.` : loaderData.kind === "brushes" ? "Set de 6 pinceles profesionales de nailon: 4 de punta redonda y 2 de punta plana, para lienzo, papel y pintura por números." : `Pinta "${loaderData.name}" tú mismo. Kit completo con lienzo, pinturas y pinceles.` },
           { property: "og:title", content: `${loaderData.name} — Villa Balloon` },
-          { property: "og:description", content: loaderData.kind === "bag" ? "Crea un bolso único, diamantito a diamantito." : loaderData.kind === "diamond" ? "Crea un tomatodo único, diamantito a diamantito." : "Todos podemos ser artistas." },
+          { property: "og:description", content: loaderData.kind === "bag" ? "Crea un bolso único, diamantito a diamantito." : loaderData.kind === "diamond" ? "Crea un tomatodo único, diamantito a diamantito." : loaderData.kind === "brushes" ? "Seis pinceles de nailon para tus cuadros, tomatodos y manualidades." : "Todos podemos ser artistas." },
           { property: "og:type", content: "product" },
           { name: "twitter:card", content: "summary_large_image" },
         ]
@@ -31,7 +31,10 @@ function ProductPage() {
   const [img, setImg] = useState(0);
   const isDiamond = p.kind === "diamond";
   const isBag = p.kind === "bag";
-  const kitItems = isBag
+  const isBrushes = p.kind === "brushes";
+  const kitItems = isBrushes
+    ? ["4 pinceles de punta redonda: #2, #4, #6 y #10", "2 pinceles de punta plana: #4 y #8", "Cerdas de nailon suave que mantienen su forma", "Mangos ligeros con acabado metálico", "Para lienzo, papel, miniaturas, cerámica y manualidades"]
+    : isBag
     ? ["Bolso de tela con diseño numerado", "Diamantitos de colores", "Lápiz aplicador", "Bandeja organizadora", "Cera adhesiva"]
     : isDiamond
     ? ["Tomatodo con diseño numerado", "Diamantitos de colores", "Lápiz aplicador", "Bandeja organizadora", "Cera adhesiva"]
@@ -64,7 +67,7 @@ function ProductPage() {
             <p className="mt-7 border-b border-foreground pb-7 text-2xl font-medium">{formatPrice(p.price)}</p>
 
             <section className="mt-8" aria-labelledby="kit-title">
-              <h2 id="kit-title" className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em]">Dentro del kit</h2>
+              <h2 id="kit-title" className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em]">{isBrushes ? "Qué incluye el set" : "Dentro del kit"}</h2>
               <ul className="mt-4 border-y border-foreground/30">
                 {kitItems.map((t) => (
                   <li key={t} className="flex items-center gap-3 border-b border-foreground/20 py-3 text-sm last:border-b-0"><Check className="h-4 w-4 shrink-0 text-primary" />{t}</li>
@@ -75,7 +78,7 @@ function ProductPage() {
             <aside className="mt-8 border-l-4 border-primary bg-secondary p-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Un momento para ti</p>
               <p className="mt-3 font-display text-2xl leading-tight">Sin pantallas. Sin prisas.<br /><em>Solo tú y los colores.</em></p>
-              <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/75">{isBag ? "Al final, un bolso único, decorado por ti y listo para acompañarte a todas partes." : isDiamond ? "Al final, un tomatodo único, decorado por ti y listo para acompañarte todos los días." : "Al final, una obra hecha con tus propias manos y muchas horas de calma."}</p>
+              <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/75">{isBrushes ? "Herramientas que se quedan contigo: para este cuadro, para tus tomatodos y para todo lo que quieras pintar después." : isBag ? "Al final, un bolso único, decorado por ti y listo para acompañarte a todas partes." : isDiamond ? "Al final, un tomatodo único, decorado por ti y listo para acompañarte todos los días." : "Al final, una obra hecha con tus propias manos y muchas horas de calma."}</p>
             </aside>
           </div>
         </div>
@@ -84,7 +87,11 @@ function ProductPage() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Sigue explorando</p>
           <h2 className="mb-9 mt-3 font-display text-4xl leading-none md:text-5xl">También te puede gustar</h2>
           <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 lg:grid-cols-4">
-            {products.filter((x) => x.id !== p.id && x.kind === p.kind).slice(0, 4).map((x) => <ProductCard key={x.id} p={x} />)}
+            {(() => {
+              const sameKind = products.filter((x) => x.id !== p.id && x.kind === p.kind);
+              const others = products.filter((x) => x.id !== p.id && x.kind !== p.kind);
+              return [...sameKind, ...others].slice(0, 4).map((x) => <ProductCard key={x.id} p={x} />);
+            })()}
           </div>
         </section>
       </main>

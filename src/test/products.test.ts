@@ -32,4 +32,15 @@ describe("Catálogo de tomatodos", () => {
   it("mantiene identificadores únicos en todo el catálogo", () => {
     expect(new Set(products.map((product) => product.id)).size).toBe(products.length);
   });
+
+  it("incluye el set de pinceles profesionales en su propia categoría", () => {
+    const pinceles = products.filter((product) => product.kind === "brushes");
+
+    expect(pinceles).toHaveLength(1);
+    expect(pinceles[0].id).toBe("pinceles-profesionales");
+    expect(pinceles[0].category).toBe("Pinceles");
+    expect(pinceles[0].name).toBe("Pinceles Profesionales");
+    expect(pinceles[0].price).toBe(25);
+    expect(pinceles[0].images).toHaveLength(1);
+  });
 });

@@ -8,8 +8,8 @@ import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Villa Balloon — Pintura por números y tomatodos con diamantitos" },
-      { name: "description", content: "Kits de pintura por números y tomatodos con diamantitos. Relájate, concéntrate y crea tu propia obra de arte." },
+      { title: "Villa Balloon — Pintura por números, tomatodos con diamantitos y pinceles" },
+      { name: "description", content: "Kits de pintura por números, tomatodos con diamantitos y pinceles profesionales. Relájate, concéntrate y crea tu propia obra de arte." },
       { property: "og:title", content: "Villa Balloon — Todos podemos ser artistas" },
       { property: "og:description", content: "Cuadros y tomatodos para crear: realización, distracción, enfoque y concentración." },
       { property: "og:type", content: "website" },
@@ -108,7 +108,7 @@ function Index() {
               <h2 className="mt-4 max-w-4xl font-display text-5xl leading-[0.9] tracking-[-0.03em] md:text-7xl">Encuentra la obra<br />que te <em>encuentre.</em></h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground lg:col-span-4 lg:justify-self-end">
-              Cuadros para pintar y tomatodos para decorar con diamantitos. Elige por instinto; del resto se encargan los números.
+              Cuadros para pintar, tomatodos para decorar con diamantitos y pinceles profesionales para los detalles. Elige por instinto; del resto se encargan los números.
             </p>
           </div>
 
