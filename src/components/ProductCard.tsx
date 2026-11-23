@@ -7,8 +7,8 @@ export function ProductCard({ p }: { p: Product }) {
   return (
     <Link to="/producto/$id" params={{ id: p.id }} className="group block">
       <div className="relative aspect-square overflow-hidden border border-foreground/15 bg-card">
-        <img src={p.images[0]} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.025]" />
-        {second && <img src={second} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-500 group-hover:opacity-100" />}
+        <img src={p.images[0]} alt={p.name} loading="lazy" className={`h-full w-full transition duration-700 ease-out group-hover:scale-[1.025] ${p.kind === "diamond" ? "object-contain" : "object-cover"}`} />
+        {second && <img src={second} alt="" loading="lazy" className={`absolute inset-0 h-full w-full opacity-0 transition duration-500 group-hover:opacity-100 ${p.kind === "diamond" ? "object-contain" : "object-cover"}`} />}
         <span className="absolute bottom-0 left-0 bg-accent px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-accent-foreground md:text-[10px]">{p.level}</span>
       </div>
       <div className="mt-3 border-t border-foreground/35 pt-3">

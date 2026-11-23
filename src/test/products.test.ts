@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { products } from "@/lib/products";
+
+describe("Catálogo de tomatodos", () => {
+  it("incluye los nueve tomatodos como productos de diamantitos", () => {
+    const tomatodos = products.filter((product) => product.kind === "diamond");
+
+    expect(tomatodos).toHaveLength(9);
+    expect(tomatodos.map((product) => product.id)).toEqual([
+      "huevos-de-pascua",
+      "escamas-de-sirena",
+      "noche-estrellada",
+      "conchas-de-verano",
+      "frutas-tropicales",
+      "bulldog-de-colores",
+      "unicornio-arcoiris",
+      "triangulos-de-colores",
+      "rostro-de-colores",
+    ]);
+    for (const product of tomatodos) {
+      expect(product.category).toBe("Tomatodos");
+      expect(product.images.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("mantiene identificadores únicos en todo el catálogo", () => {
+    expect(new Set(products.map((product) => product.id)).size).toBe(products.length);
+  });
+});

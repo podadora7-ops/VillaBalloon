@@ -8,10 +8,10 @@ import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Villa Balloon — Pinta por números | Todos podemos ser artistas" },
-      { name: "description", content: "Kits de pintura por números con todo incluido. Relájate, concéntrate y crea tu propia obra de arte." },
+      { title: "Villa Balloon — Pintura por números y tomatodos con diamantitos" },
+      { name: "description", content: "Kits de pintura por números y tomatodos con diamantitos. Relájate, concéntrate y crea tu propia obra de arte." },
       { property: "og:title", content: "Villa Balloon — Todos podemos ser artistas" },
-      { property: "og:description", content: "Kits de pintura por números: realización, distracción, enfoque y concentración." },
+      { property: "og:description", content: "Cuadros y tomatodos para crear: realización, distracción, enfoque y concentración." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -22,16 +22,16 @@ export const Route = createFileRoute("/")({
 const cats = ["Todos", ...Array.from(new Set(products.map((p) => p.category)))];
 
 const benefits = [
-  { number: "01", title: "Realización", description: "La satisfacción de colgar en tu pared algo que hiciste tú." },
+  { number: "01", title: "Realización", description: "La satisfacción de crear algo único con tus propias manos." },
   { number: "02", title: "Distracción", description: "Apaga el móvil y deja que el estrés se quede fuera." },
-  { number: "03", title: "Enfoque", description: "Un número, un color, una pincelada. Solo existe este momento." },
+  { number: "03", title: "Enfoque", description: "Un número, un color, un pequeño gesto. Solo existe este momento." },
   { number: "04", title: "Concentración", description: "Entrena tu mente mientras creas algo bello." },
 ];
 
 const steps = [
-  { number: "01", title: "Recibe tu kit", description: "Lienzo numerado, pinturas acrílicas y pinceles. Todo listo para empezar." },
-  { number: "02", title: "Pinta por números", description: "Cada número corresponde a un color. Rellena, relájate y disfruta el proceso." },
-  { number: "03", title: "Cuelga tu obra", description: "Firma tu cuadro y presume: lo hiciste tú." },
+  { number: "01", title: "Recibe tu kit", description: "Elige cuadro o tomatodo. Recibirás el diseño numerado y todos los materiales." },
+  { number: "02", title: "Sigue los números", description: "Pinta cada color o coloca cada diamantito en su lugar. Avanza a tu ritmo." },
+  { number: "03", title: "Disfruta tu obra", description: "Cuelga tu cuadro o usa tu tomatodo y presume: lo hiciste tú." },
 ];
 
 function Index() {
@@ -48,14 +48,14 @@ function Index() {
             <div className="flex flex-col justify-center px-5 py-12 md:px-8 md:py-16 lg:col-span-7 lg:py-20">
               <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] md:text-xs">
                 <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
-                Pinta por números · Kits completos
+                Pintura por números · Diamond painting
               </p>
               <h1 className="mt-7 max-w-5xl font-display text-[clamp(4.2rem,9vw,8.8rem)] leading-[0.82] tracking-[-0.045em]">
                 Todos podemos<br />ser <em className="text-primary underline decoration-accent decoration-[0.09em] underline-offset-[0.12em]">artistas.</em>
               </h1>
               <div className="mt-9 flex max-w-2xl flex-col gap-7 md:mt-12 md:flex-row md:items-end md:justify-between">
                 <p className="max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
-                  Arte que todos pueden realizar. Sin experiencia y sin presión: sigue los números y descubre la obra que llevas dentro.
+                  Arte que todos pueden realizar. Elige un cuadro o un tomatodo, sigue los números y descubre la obra que llevas dentro.
                 </p>
                 <p className="hidden max-w-36 border-l border-foreground/40 pl-4 text-[10px] font-medium uppercase leading-relaxed tracking-[0.15em] md:block">
                   No necesitas saber pintar. Solo empezar.
@@ -63,7 +63,7 @@ function Index() {
               </div>
               <div className="mt-9 flex flex-wrap items-center gap-6">
                 <a href="#tienda" className="group inline-flex items-center gap-8 border border-foreground bg-foreground px-6 py-4 text-xs font-semibold uppercase tracking-[0.13em] text-background transition hover:border-primary hover:bg-primary">
-                  Elige tu cuadro <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-y-1" />
+                  Elige tu kit <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-y-1" />
                 </a>
                 <a href="#como-funciona" className="group inline-flex items-center gap-2 border-b border-foreground pb-1 text-xs font-semibold uppercase tracking-[0.13em] transition hover:text-primary">
                   Cómo funciona <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -108,7 +108,7 @@ function Index() {
               <h2 className="mt-4 max-w-4xl font-display text-5xl leading-[0.9] tracking-[-0.03em] md:text-7xl">Encuentra la obra<br />que te <em>encuentre.</em></h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground lg:col-span-4 lg:justify-self-end">
-              Paisajes, animales y escenas para perder la noción del tiempo. Elige por instinto; del resto se encargan los números.
+              Cuadros para pintar y tomatodos para decorar con diamantitos. Elige por instinto; del resto se encargan los números.
             </p>
           </div>
 
@@ -135,7 +135,7 @@ function Index() {
             <div className="grid gap-7 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">(02) El arte de hacer una pausa</p>
-                <h2 className="mt-5 max-w-4xl font-display text-5xl leading-[0.9] tracking-[-0.03em] md:text-7xl">No vendemos cuadros.<br /><em className="text-accent">Vendemos momentos.</em></h2>
+                <h2 className="mt-5 max-w-4xl font-display text-5xl leading-[0.9] tracking-[-0.03em] md:text-7xl">No vendemos solo kits.<br /><em className="text-accent">Vendemos momentos.</em></h2>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-primary-foreground/70 lg:col-span-4">Un pequeño ritual para volver a ti, lejos del ruido y las pantallas.</p>
             </div>
@@ -153,7 +153,7 @@ function Index() {
 
         <section id="como-funciona" className="mx-auto grid max-w-[90rem] scroll-mt-24 gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">(03) Del primer número a tu pared</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">(03) Del primer número a tu obra</p>
             <h2 className="mt-5 max-w-md font-display text-5xl leading-[0.9] tracking-[-0.03em] md:text-7xl">Así de simple.<br /><em>Así de tuyo.</em></h2>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">Nosotros preparamos el camino. Tú le das color, a tu ritmo y a tu manera.</p>
           </div>

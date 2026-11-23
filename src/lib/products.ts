@@ -35,10 +35,22 @@ import p24 from "@/assets/products/p24.asset.json";
 import p25 from "@/assets/products/p25.asset.json";
 import p26 from "@/assets/products/p26.asset.json";
 import p27 from "@/assets/products/p27.asset.json";
+import p28 from "@/assets/products/p28.asset.json";
+import p28b from "@/assets/products/p28_1.asset.json";
+import p29 from "@/assets/products/p29.asset.json";
+import p30 from "@/assets/products/p30.asset.json";
+import p31 from "@/assets/products/p31.asset.json";
+import p31b from "@/assets/products/p31_1.asset.json";
+import p32 from "@/assets/products/p32.asset.json";
+import p33 from "@/assets/products/p33.asset.json";
+import p34 from "@/assets/products/p34.asset.json";
+import p35 from "@/assets/products/p35.asset.json";
+import p36 from "@/assets/products/p36.asset.json";
+import p36b from "@/assets/products/p36_1.asset.json";
 
-export type Product = { id: string; name: string; category: string; price: number; level: string; images: string[] };
+export type Product = { id: string; name: string; category: string; price: number; level: string; images: string[]; kind: "paint" | "diamond" };
 
-const mk = (id: string, name: string, category: string, price: number, level: string, imgs: { url: string }[]): Product => ({ id, name, category, price, level, images: imgs.map((i) => i.url) });
+const mk = (id: string, name: string, category: string, price: number, level: string, imgs: { url: string }[], kind: Product["kind"] = "paint"): Product => ({ id, name, category, price, level, images: imgs.map((i) => i.url), kind });
 
 export const products: Product[] = [
   mk("playa-tropical", "Playa Tropical", "Paisajes", 39, "Principiante", [p1, p1b]),
@@ -68,6 +80,15 @@ export const products: Product[] = [
   mk("callejon-del-lago", "Callejón del Lago", "Ciudades", 42, "Intermedio", [p25]),
   mk("porche-de-montana", "Porche de Montaña", "Paisajes", 42, "Intermedio", [p26]),
   mk("atardecer-con-gaviotas", "Atardecer con Gaviotas", "Paisajes", 39, "Principiante", [p27]),
+  mk("huevos-de-pascua", "Huevos de Pascua", "Tomatodos", 39, "Principiante", [p28, p28b], "diamond"),
+  mk("escamas-de-sirena", "Escamas de Sirena", "Tomatodos", 39, "Principiante", [p29], "diamond"),
+  mk("noche-estrellada", "Noche Estrellada", "Tomatodos", 39, "Intermedio", [p30], "diamond"),
+  mk("conchas-de-verano", "Conchas de Verano", "Tomatodos", 39, "Principiante", [p31, p31b], "diamond"),
+  mk("frutas-tropicales", "Frutas Tropicales", "Tomatodos", 39, "Principiante", [p32], "diamond"),
+  mk("bulldog-de-colores", "Bulldog de Colores", "Tomatodos", 39, "Intermedio", [p33], "diamond"),
+  mk("unicornio-arcoiris", "Unicornio Arcoíris", "Tomatodos", 39, "Principiante", [p34], "diamond"),
+  mk("triangulos-de-colores", "Triángulos de Colores", "Tomatodos", 39, "Principiante", [p35], "diamond"),
+  mk("rostro-de-colores", "Rostro de Colores", "Tomatodos", 39, "Intermedio", [p36, p36b], "diamond"),
 ];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;

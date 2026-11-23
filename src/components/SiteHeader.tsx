@@ -7,7 +7,7 @@ export function SiteHeader() {
     <>
       <div className="border-b border-foreground/15 bg-accent text-accent-foreground">
         <div className="mx-auto flex max-w-[90rem] items-center justify-between px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] md:px-8">
-          <span>Todo incluido: lienzo, pinturas y pinceles</span>
+          <span>Kits completos: cuadros y tomatodos</span>
           <span className="hidden sm:inline">Tu tiempo. Tus manos. Tu obra.</span>
         </div>
       </div>

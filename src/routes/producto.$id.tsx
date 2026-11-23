@@ -14,14 +14,14 @@ export const Route = createFileRoute("/producto/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.name} — Kit de pintura por números | Villa Balloon` },
-          { name: "description", content: `Pinta "${loaderData.name}" tú mismo. Kit completo con lienzo, pinturas y pinceles.` },
+          { title: `${loaderData.name} — ${loaderData.kind === "diamond" ? "Tomatodo con diamantitos" : "Kit de pintura por números"} | Villa Balloon` },
+          { name: "description", content: loaderData.kind === "diamond" ? `Decora "${loaderData.name}" con diamantitos. Kit completo con tomatodo, diamantitos y herramientas de aplicación.` : `Pinta "${loaderData.name}" tú mismo. Kit completo con lienzo, pinturas y pinceles.` },
           { property: "og:title", content: `${loaderData.name} — Villa Balloon` },
-          { property: "og:description", content: "Todos podemos ser artistas." },
+          { property: "og:description", content: loaderData.kind === "diamond" ? "Crea un tomatodo único, diamantito a diamantito." : "Todos podemos ser artistas." },
           { property: "og:type", content: "product" },
           { name: "twitter:card", content: "summary_large_image" },
         ]
-      : [{ title: "Cuadro no encontrado" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Producto no encontrado" }, { name: "robots", content: "noindex" }],
   }),
   component: ProductPage,
 });
@@ -29,6 +29,10 @@ export const Route = createFileRoute("/producto/$id")({
 function ProductPage() {
   const p = Route.useLoaderData();
   const [img, setImg] = useState(0);
+  const isDiamond = p.kind === "diamond";
+  const kitItems = isDiamond
+    ? ["Tomatodo con diseño numerado", "Diamantitos de colores", "Lápiz aplicador", "Bandeja organizadora", "Cera adhesiva"]
+    : ["Lienzo pre-impreso con números", "Pinturas acrílicas numeradas", "Set de 3 pinceles", "Imagen de referencia", "Ideal para principiantes"];
   return (
     <div id="top" className="min-h-screen">
       <SiteHeader />
@@ -39,13 +43,13 @@ function ProductPage() {
         <div className="mt-8 grid gap-10 md:grid-cols-12 lg:gap-14">
           <div className="md:col-span-7">
             <div className="border border-foreground/25 bg-card p-2 md:p-3">
-              <img key={img} src={p.images[img]} alt={p.name} className="aspect-square w-full object-cover" />
+              <img key={img} src={p.images[img]} alt={p.name} className={`aspect-square w-full ${isDiamond ? "object-contain" : "object-cover"}`} />
             </div>
             {p.images.length > 1 && (
               <div className="mt-4 flex gap-3" aria-label="Imágenes del producto">
                 {p.images.map((src, i) => (
                   <button key={src} onClick={() => setImg(i)} aria-label={`Ver imagen ${i + 1}`} aria-pressed={i === img} className={`h-20 w-20 overflow-hidden border-2 transition md:h-24 md:w-24 ${i === img ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"}`}>
-                    <img src={src} alt="" className="h-full w-full object-cover" />
+                    <img src={src} alt="" className={`h-full w-full ${isDiamond ? "object-contain" : "object-cover"}`} />
                   </button>
                 ))}
               </div>
@@ -59,7 +63,7 @@ function ProductPage() {
             <section className="mt-8" aria-labelledby="kit-title">
               <h2 id="kit-title" className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em]">Dentro del kit</h2>
               <ul className="mt-4 border-y border-foreground/30">
-                {["Lienzo pre-impreso con números", "Pinturas acrílicas numeradas", "Set de 3 pinceles", "Imagen de referencia", "Ideal para principiantes"].map((t) => (
+                {kitItems.map((t) => (
                   <li key={t} className="flex items-center gap-3 border-b border-foreground/20 py-3 text-sm last:border-b-0"><Check className="h-4 w-4 shrink-0 text-primary" />{t}</li>
                 ))}
               </ul>
@@ -68,7 +72,7 @@ function ProductPage() {
             <aside className="mt-8 border-l-4 border-primary bg-secondary p-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Un momento para ti</p>
               <p className="mt-3 font-display text-2xl leading-tight">Sin pantallas. Sin prisas.<br /><em>Solo tú y los colores.</em></p>
-              <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/75">Al final, una obra hecha con tus propias manos y muchas horas de calma.</p>
+              <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/75">{isDiamond ? "Al final, un tomatodo único, decorado por ti y listo para acompañarte todos los días." : "Al final, una obra hecha con tus propias manos y muchas horas de calma."}</p>
             </aside>
           </div>
         </div>
@@ -77,7 +81,7 @@ function ProductPage() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Sigue explorando</p>
           <h2 className="mb-9 mt-3 font-display text-4xl leading-none md:text-5xl">También te puede gustar</h2>
           <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 lg:grid-cols-4">
-            {products.filter((x) => x.id !== p.id).slice(0, 4).map((x) => <ProductCard key={x.id} p={x} />)}
+            {products.filter((x) => x.id !== p.id && x.kind === p.kind).slice(0, 4).map((x) => <ProductCard key={x.id} p={x} />)}
           </div>
         </section>
       </main>
