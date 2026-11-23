@@ -22,6 +22,19 @@ import p15 from "@/assets/products/p15.asset.json";
 import p15b from "@/assets/products/p15_1.asset.json";
 import p16 from "@/assets/products/p16.asset.json";
 import p17 from "@/assets/products/p17_1.asset.json";
+import p18 from "@/assets/products/p18.asset.json";
+import p18b from "@/assets/products/p18_1.asset.json";
+import p19 from "@/assets/products/p19.asset.json";
+import p19b from "@/assets/products/p19_1.asset.json";
+import p20 from "@/assets/products/p20.asset.json";
+import p20b from "@/assets/products/p20_1.asset.json";
+import p21 from "@/assets/products/p21.asset.json";
+import p22 from "@/assets/products/p22.asset.json";
+import p23 from "@/assets/products/p23.asset.json";
+import p24 from "@/assets/products/p24.asset.json";
+import p25 from "@/assets/products/p25.asset.json";
+import p26 from "@/assets/products/p26.asset.json";
+import p27 from "@/assets/products/p27.asset.json";
 
 export type Product = { id: string; name: string; category: string; price: number; level: string; images: string[] };
 
@@ -45,6 +58,16 @@ export const products: Product[] = [
   mk("terraza-de-cafe", "Terraza de Café de Noche", "Clásicos", 44, "Intermedio", [p15, p15b]),
   mk("leones-enamorados", "Leones Enamorados", "Animales", 39, "Principiante", [p16]),
   mk("elefante-y-su-cria", "Elefante y su Cría", "Animales", 39, "Principiante", [p17]),
+  mk("casa-voladora", "La Casa Voladora", "Cine", 45, "Intermedio", [p18, p18b]),
+  mk("perro-de-colores", "Perro de Colores", "Animales", 42, "Intermedio", [p19, p19b]),
+  mk("gato-de-colores", "Gato de Colores", "Animales", 42, "Intermedio", [p20, p20b]),
+  mk("puente-de-otono", "Puente de Otoño", "Paisajes", 39, "Principiante", [p21]),
+  mk("noche-sobre-el-rio", "Noche sobre el Río", "Paisajes", 44, "Intermedio", [p22]),
+  mk("canales-de-amsterdam", "Canales de Ámsterdam", "Ciudades", 45, "Avanzado", [p23]),
+  mk("globos-de-brooklyn", "Globos de Brooklyn", "Romántico", 44, "Intermedio", [p24]),
+  mk("callejon-del-lago", "Callejón del Lago", "Ciudades", 42, "Intermedio", [p25]),
+  mk("porche-de-montana", "Porche de Montaña", "Paisajes", 42, "Intermedio", [p26]),
+  mk("atardecer-con-gaviotas", "Atardecer con Gaviotas", "Paisajes", 39, "Principiante", [p27]),
 ];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;
