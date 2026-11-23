@@ -37,10 +37,12 @@ describe("Catálogo de tomatodos", () => {
     const pinceles = products.filter((product) => product.kind === "brushes");
 
     expect(pinceles).toHaveLength(1);
-    expect(pinceles[0].id).toBe("pinceles-profesionales");
-    expect(pinceles[0].category).toBe("Pinceles");
-    expect(pinceles[0].name).toBe("Pinceles Profesionales");
-    expect(pinceles[0].price).toBe(25);
-    expect(pinceles[0].images).toHaveLength(1);
+    const [set] = pinceles;
+    if (!set) throw new Error("falta el set de pinceles en el catálogo");
+    expect(set.id).toBe("pinceles-profesionales");
+    expect(set.category).toBe("Pinceles");
+    expect(set.name).toBe("Pinceles Profesionales");
+    expect(set.price).toBe(25);
+    expect(set.images).toHaveLength(1);
   });
 });
