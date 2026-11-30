@@ -73,7 +73,7 @@ export function CartButton() {
   return (
     <button onClick={() => setOpen(true)} aria-label={`Abrir carrito (${count})`} className="relative inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] hover:text-primary">
       <span className="hidden md:inline">Carrito</span>
-      <span className="inline-flex h-6 min-w-6 items-center justify-center bg-accent px-1.5 text-[11px] text-accent-foreground">{count}</span>
+      <span className="font-display text-lg leading-none text-primary">{count}</span>
     </button>
   );
 }
