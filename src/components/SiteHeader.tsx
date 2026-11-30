@@ -1,6 +1,8 @@
 import logo from "@/assets/villa-balloon-logo.jpg.asset.json";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { whatsappUrl } from "@/lib/contact";
+import { WhatsAppFooterLink, WhatsAppGlyph } from "@/components/WhatsAppButton";
 
 export function SiteHeader() {
   return (
@@ -20,6 +22,9 @@ export function SiteHeader() {
             <a href="/#tienda" className="underline-offset-8 transition hover:text-primary hover:underline hover:decoration-accent hover:decoration-2">Tienda</a>
             <a href="/#como-funciona" className="underline-offset-8 transition hover:text-primary hover:underline hover:decoration-accent hover:decoration-2">Cómo funciona</a>
             <a href="/#beneficios" className="underline-offset-8 transition hover:text-primary hover:underline hover:decoration-accent hover:decoration-2">Beneficios</a>
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 underline-offset-8 transition hover:text-primary hover:underline hover:decoration-accent hover:decoration-2">
+              <WhatsAppGlyph className="h-4 w-4" /> WhatsApp
+            </a>
           </nav>
           <a href="/#tienda" className="flex items-center gap-2 border-b border-foreground pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] md:hidden">
             Ver colección <ArrowUpRight className="h-3.5 w-3.5" />
@@ -43,6 +48,7 @@ export function SiteFooter() {
         <p className="mt-12 max-w-6xl font-display text-[clamp(3.4rem,8vw,8rem)] leading-[0.86] tracking-[-0.035em]">
           Todos podemos ser <em className="text-accent">artistas.</em>
         </p>
+        <WhatsAppFooterLink />
         <div className="mt-14 flex flex-col justify-between gap-5 border-t border-primary-foreground/25 pt-6 text-xs text-primary-foreground/65 md:flex-row md:items-end">
           <p className="max-w-sm">Arte que cualquiera puede realizar. Pinta, desconéctate y sorpréndete.</p>
           <p>© {new Date().getFullYear()} Villa Balloon</p>
