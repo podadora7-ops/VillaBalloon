@@ -1,5 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { products } from "@/lib/products";
+import { formatPrice, products } from "@/lib/products";
+
+describe("Precios del catálogo", () => {
+  it("vende todos los cuadros a 39 soles", () => {
+    const cuadros = products.filter((product) => product.kind === "paint");
+    expect(cuadros.length).toBeGreaterThan(0);
+    for (const product of cuadros) expect(product.price).toBe(39);
+  });
+
+  it("vende todos los tomatodos a 29 soles", () => {
+    const tomatodos = products.filter((product) => product.kind === "diamond");
+    expect(tomatodos.length).toBeGreaterThan(0);
+    for (const product of tomatodos) expect(product.price).toBe(29);
+  });
+
+  it("vende todos los bolsos a 25 soles", () => {
+    const bolsos = products.filter((product) => product.kind === "bag");
+    expect(bolsos.length).toBeGreaterThan(0);
+    for (const product of bolsos) expect(product.price).toBe(25);
+  });
+
+  it("muestra los precios en soles", () => {
+    expect(formatPrice(39)).toBe("S/ 39.00");
+  });
+});
 
 describe("Catálogo de tomatodos", () => {
   it("incluye los nueve tomatodos como productos de diamantitos", () => {
