@@ -70,3 +70,22 @@ describe("Catálogo de tomatodos", () => {
     expect(set.images).toHaveLength(1);
   });
 });
+
+import { cartTotal, orderMessage } from "@/lib/cart";
+
+describe("Pedido por WhatsApp", () => {
+  const lines = [
+    { id: "perro-de-colores", qty: 2 },
+    { id: "pinceles-profesionales", qty: 1 },
+  ];
+  it("suma precio por cantidad", () => {
+    expect(cartTotal(lines, products)).toBe(2 * 39 + 25);
+  });
+  it("arma el mensaje con cada producto y el total", () => {
+    const msg = orderMessage(lines, products);
+    expect(msg.startsWith("Hola, quiero hacer este pedido en Villa Balloon:")).toBe(true);
+    expect(msg).toContain("2 × Perro de Colores (Cuadro) — S/ 78.00");
+    expect(msg).toContain("1 × Pinceles Profesionales — S/ 25.00");
+    expect(msg).toContain("Total: S/ 103.00");
+  });
+});

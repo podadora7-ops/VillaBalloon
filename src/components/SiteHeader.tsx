@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { whatsappUrl } from "@/lib/contact";
 import { WhatsAppFooterLink, WhatsAppGlyph } from "@/components/WhatsAppButton";
+import { CartButton } from "@/components/CartSheet";
 
 export function SiteHeader() {
   return (
@@ -25,10 +26,14 @@ export function SiteHeader() {
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 underline-offset-8 transition hover:text-primary hover:underline hover:decoration-accent hover:decoration-2">
               <WhatsAppGlyph className="h-4 w-4" /> WhatsApp
             </a>
+            <CartButton />
           </nav>
-          <a href="/#tienda" className="flex items-center gap-2 border-b border-foreground pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] md:hidden">
-            Ver colección <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex items-center gap-5 md:hidden">
+            <a href="/#tienda" className="flex items-center gap-2 border-b border-foreground pb-1 text-[11px] font-semibold uppercase tracking-[0.14em]">
+              Ver colección <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <CartButton />
+          </div>
         </div>
       </header>
     </>

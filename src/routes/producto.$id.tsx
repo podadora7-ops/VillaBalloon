@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, Minus, Plus } from "lucide-react";
+import { useCart } from "@/components/CartProvider";
 import { products, formatPrice } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
@@ -29,6 +30,8 @@ export const Route = createFileRoute("/producto/$id")({
 function ProductPage() {
   const p = Route.useLoaderData();
   const [img, setImg] = useState(0);
+  const [qty, setQty] = useState(1);
+  const cart = useCart();
   const isDiamond = p.kind === "diamond";
   const isBag = p.kind === "bag";
   const isBrushes = p.kind === "brushes";
@@ -65,6 +68,17 @@ function ProductPage() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{p.category} · {p.level}</p>
             <h1 className="mt-4 font-display text-6xl leading-[0.88] tracking-[-0.035em] xl:text-7xl">{p.name}</h1>
             <p className="mt-7 border-b border-foreground pb-7 text-2xl font-medium">{formatPrice(p.price)}</p>
+
+            <div className="mt-7 flex gap-3">
+              <div className="inline-flex items-center border border-foreground">
+                <button aria-label="Menos" onClick={() => setQty((q) => Math.max(1, q - 1))} className="px-3 py-3 hover:bg-secondary"><Minus className="h-4 w-4" /></button>
+                <span className="w-10 text-center text-sm font-medium" aria-label="Cantidad">{qty}</span>
+                <button aria-label="Más" onClick={() => setQty((q) => q + 1)} className="px-3 py-3 hover:bg-secondary"><Plus className="h-4 w-4" /></button>
+              </div>
+              <button onClick={() => { cart.add(p.id, qty); setQty(1); cart.setOpen(true); }} className="flex-1 border border-foreground bg-primary px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition hover:text-accent">
+                Añadir al carrito
+              </button>
+            </div>
 
             <section className="mt-8" aria-labelledby="kit-title">
               <h2 id="kit-title" className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em]">{isBrushes ? "Qué incluye el set" : "Dentro del kit"}</h2>
