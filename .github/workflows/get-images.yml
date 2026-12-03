@@ -1,0 +1,43 @@
+name: Get images
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images
+        env:
+          SITE: https://YOUR-SITE.lovable.app
+        run: |
+          python3 - <<'EOF'
+          import json, os, pathlib, urllib.parse, urllib.request
+          site = os.environ["SITE"].rstrip("/")
+          ok = bad = 0
+          for f in pathlib.Path("src").rglob("*.asset.json"):
+              url = urllib.parse.unquote(json.loads(f.read_text())["url"])
+              try:
+                  req = urllib.request.Request(site + urllib.parse.quote(url), headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req) as r:
+                      if "text/html" in r.headers.get("Content-Type", ""):
+                          raise ValueError("got a web page, not a file")
+                      data = r.read()
+                  out = pathlib.Path("public" + url)
+                  out.parent.mkdir(parents=True, exist_ok=True)
+                  out.write_bytes(data)
+                  ok += 1
+              except Exception as e:
+                  print("FAILED", f, e)
+                  bad += 1
+          print("downloaded", ok, "failed", bad)
+          if ok == 0:
+              raise SystemExit("Nothing downloaded")
+          EOF
+      - name: Save to repository
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add public
+          git commit -m "Add images"
+          git push
