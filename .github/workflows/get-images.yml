@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download images
         env:
-          SITE: https://YOUR-SITE.lovable.app
+          SITE: https://villaballoon.lovable.app/
         run: |
           python3 - <<'EOF'
           import json, os, pathlib, urllib.parse, urllib.request
