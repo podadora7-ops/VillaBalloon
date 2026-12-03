@@ -1,14 +1,26 @@
-# Welcome to your Lovable project
+# Crea Con Calma
+
+pagina web en espanol
+
+https://uk.figuredart.com/
+
+parecido a esta 
+
+utilizando estas fotos. cada foto es un producto
+
+vendemos arte que todos puedan realizar
+
+vendemos realización, distracción, enfoque, concentración, TODOS PODEMOS SER ARTISTAS
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b941e5bd-c2db-4e6d-bce6-c163ca17694d).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +32,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
